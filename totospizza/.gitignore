@@ -1,0 +1,37 @@
+# ── Secretos: nunca subir ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Backend (Spring Boot) ─────────────────────────────────────────────
+backend/target/
+backend/uploads/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/HELP.md
+
+# ── Frontend (Angular) ────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/out-tsc/
+frontend/coverage/
+frontend/tmp/
+
+# ── Respaldos locales (pesados, no van al repositorio) ───────────────
+_respaldo/
+
+# ── Editores: launch.json puede tener claves locales, no se sube ─────
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ── Sistema operativo y logs ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*

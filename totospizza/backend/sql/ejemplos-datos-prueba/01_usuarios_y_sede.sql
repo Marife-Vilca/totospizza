@@ -4,7 +4,8 @@ insert into usuarios (nombres, apellidos, tipo_documento, numero_documento, tele
     ('Carla',   'Pizzero', 'DNI', '10000002', '900000002', 'pizzero@totospizza.pe',    '$2a$10$c2etcmD8ml.ZWdFwhNWhBeHTl9JEVT0kBf48Dej8QOXU6Mcnwjvbu', 'PIZZERO',       true),
     ('Diego',   'Despacho','DNI', '10000003', '900000003', 'despachador@totospizza.pe','$2a$10$c2etcmD8ml.ZWdFwhNWhBeHTl9JEVT0kBf48Dej8QOXU6Mcnwjvbu', 'DESPACHADOR',   true),
     ('Mario',   'Moto',    'DNI', '10000004', '900000004', 'motorizado@totospizza.pe', '$2a$10$c2etcmD8ml.ZWdFwhNWhBeHTl9JEVT0kBf48Dej8QOXU6Mcnwjvbu', 'MOTORIZADO',    true),
-    ('Marife',  'Cliente', 'DNI', '10000005', '900000005', 'cliente@totospizza.pe',    '$2a$10$c2etcmD8ml.ZWdFwhNWhBeHTl9JEVT0kBf48Dej8QOXU6Mcnwjvbu', 'CLIENTE',       true);
+    ('Marife',  'Cliente', 'DNI', '10000005', '900000005', 'cliente@totospizza.pe',    '$2a$10$c2etcmD8ml.ZWdFwhNWhBeHTl9JEVT0kBf48Dej8QOXU6Mcnwjvbu', 'CLIENTE',       true)
+on conflict (correo) do nothing;
 
 insert into sucursales (nombre, direccion, referencia, distrito, latitud, longitud, telefono, activa, radio_cobertura_km)
 values ('Toto''s Pizza Ica Centro', 'Av. Grau 123', 'Frente a la Plaza de Armas', 'Ica', -14.067800, -75.728600, '056123456', true, 3.5);

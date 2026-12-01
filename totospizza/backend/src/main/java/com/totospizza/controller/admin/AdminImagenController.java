@@ -32,6 +32,10 @@ public class AdminImagenController {
     public ImagenResponse subir(@RequestPart("archivo") MultipartFile archivo,
                                 @RequestParam(defaultValue = "PRODUCTOS") CarpetaImagen carpeta) {
         String ruta = almacenImagenService.guardar(archivo, carpeta);
-        return new ImagenResponse(ServletUriComponentsBuilder.fromCurrentContextPath().path(ruta).toUriString());
+        // Cloudinary ya devuelve la URL completa; el disco local devuelve /uploads/... y se le añade el host.
+        String url = ruta.startsWith("https://") || ruta.startsWith("http://")
+                ? ruta
+                : ServletUriComponentsBuilder.fromCurrentContextPath().path(ruta).toUriString();
+        return new ImagenResponse(url);
     }
 }

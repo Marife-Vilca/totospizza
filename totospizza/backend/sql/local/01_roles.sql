@@ -1,9 +1,9 @@
 
 DO $$
 DECLARE
-    pass_admin   text := 'AdminToto';  
-    pass_app     text := 'AdminMarife';   
-    pass_lectura text := 'AdminPrueba';   
+    pass_admin   text := 'CAMBIA_CLAVE_ADMIN';    -- = DB_MIGRATION_PASSWORD del .env
+    pass_app     text := 'CAMBIA_CLAVE_APP';      -- = DB_PASSWORD del .env
+    pass_lectura text := 'CAMBIA_CLAVE_LECTURA';  -- solo consultas
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'grp_totospizza_admin') THEN
         CREATE ROLE grp_totospizza_admin NOLOGIN;

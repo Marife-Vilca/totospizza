@@ -1,0 +1,9 @@
+target/
+uploads/
+.env
+.vscode/
+.idea/
+*.iml
+docs/
+database/
+sql/
