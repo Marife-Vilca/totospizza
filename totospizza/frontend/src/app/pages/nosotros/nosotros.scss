@@ -476,3 +476,171 @@
     }
   }
 }
+
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// Portada: el texto entra escalonado; las fotos del collage flotan y se acercan al pasar el mouse.
+// Se usan `translate`, `scale` y `rotate` por separado para que la flotación y el hover no se pisen.
+.portada__texto > * {
+  animation: subir 0.6s $ease-rebote both;
+
+  @for $i from 2 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 90}ms;
+    }
+  }
+}
+
+.collage {
+  img {
+    cursor: zoom-in;
+    transition:
+      scale $duration-slow $ease-rebote,
+      rotate $duration-slow $ease-rebote,
+      box-shadow $duration-slow;
+
+    &:hover {
+      z-index: 2;
+      box-shadow: 0 24px 48px -20px rgba($color-cafe-tostado, 0.55);
+      rotate: -1.5deg;
+      scale: 1.05;
+    }
+  }
+
+  &__principal {
+    animation: flotar 7s ease-in-out infinite;
+  }
+
+  &__secundaria--arriba {
+    animation: flotar 6s ease-in-out -2s infinite;
+  }
+
+  &__secundaria--abajo {
+    animation: flotar 8s ease-in-out -4s infinite;
+  }
+
+  &__sello {
+    z-index: 3;
+    animation: palpitar 3s ease-in-out infinite;
+    transition: rotate $duration-slow $ease-rebote;
+
+    &:hover {
+      rotate: -10deg;
+    }
+  }
+}
+
+// Cifras: aparecen al hacer scroll y el número crece al pasar el mouse.
+.datos__item {
+  @include revelar-al-scroll;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: $tint-rojo-8;
+  }
+}
+
+.datos__valor {
+  display: inline-block;
+  transition: scale $duration-base $ease-rebote;
+}
+
+.datos__item:hover .datos__valor {
+  scale: 1.12;
+}
+
+// Recorrido: cada etapa aparece al hacer scroll; la foto hace zoom y el nodo gira al pasar el mouse.
+.etapa {
+  &__foto,
+  &__texto {
+    @include revelar-al-scroll(0%, 40%);
+  }
+
+  &__foto img {
+    transition: transform 0.8s $ease-rebote;
+  }
+
+  &:hover &__foto img {
+    transform: scale(1.08);
+  }
+
+  &__nodo {
+    transition: rotate $duration-base $ease-rebote, scale $duration-base $ease-rebote;
+  }
+
+  &:hover &__nodo {
+    rotate: -12deg;
+    scale: 1.12;
+  }
+}
+
+// Cierre: los locales se deslizan y el pin rebota.
+.cierre__panel {
+  @include revelar-al-scroll(0%, 30%);
+}
+
+.local {
+  @include transition((background-color, border-color, transform));
+
+  &:hover {
+    transform: translateX(4px);
+  }
+
+  &:hover lucide-icon {
+    animation: rebote 0.5s $ease-rebote;
+  }
+}
+
+.cierre__enlace lucide-icon {
+  transition: translate $duration-base $ease-rebote;
+}
+
+.cierre__enlace:hover lucide-icon {
+  translate: 4px 0;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes flotar {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes palpitar {
+  50% {
+    scale: 1.06;
+  }
+}
+
+@keyframes rebote {
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+@include reduced-motion {
+  .portada__texto > *,
+  .collage img,
+  .collage__sello,
+  .local lucide-icon {
+    animation: none;
+  }
+
+  .collage img,
+  .collage__sello,
+  .datos__valor,
+  .etapa__foto img,
+  .etapa__nodo,
+  .local,
+  .cierre__enlace lucide-icon {
+    transition: none;
+  }
+}

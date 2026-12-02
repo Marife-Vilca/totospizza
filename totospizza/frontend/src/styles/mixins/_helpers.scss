@@ -48,3 +48,24 @@
     @content;
   }
 }
+
+// Aparición al hacer scroll (sube y se hace visible al entrar en pantalla), sin JavaScript.
+// Navegadores sin scroll-driven animations o con "reducir movimiento" muestran el contenido sin animación.
+@mixin revelar-al-scroll($inicio: 0%, $fin: 35%) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: revelar-al-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry $inicio cover $fin;
+    }
+  }
+
+  @at-root {
+    @keyframes revelar-al-scroll {
+      from {
+        opacity: 0;
+        transform: translateY(1.75rem) scale(0.98);
+      }
+    }
+  }
+}

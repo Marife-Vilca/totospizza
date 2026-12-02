@@ -549,3 +549,213 @@
     transition: none;
   }
 }
+
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// Lista de locales: el elemento se desliza y su foto hace zoom; el punto "Abierto" late.
+.item {
+  @include transition((background-color, border-color, box-shadow, transform));
+
+  &:hover:not(.is-active) {
+    transform: translateX(4px);
+  }
+
+  &__foto {
+    transition:
+      transform $duration-slow $ease-rebote,
+      box-shadow $duration-base;
+  }
+
+  &:hover &__foto,
+  &.is-active &__foto {
+    transform: scale(1.06) rotate(-2deg);
+  }
+
+  &.is-active &__foto {
+    box-shadow: 0 0 0 2px $color-background-raised, 0 0 0 4px $color-brand-primary;
+  }
+
+  &__estado.is-open &__punto {
+    animation: latido 1.8s ease-out infinite;
+  }
+}
+
+// Detalle del local: la foto entra con zoom y se acerca al pasar el mouse; el texto sube escalonado.
+.detalle {
+  animation: none;
+
+  &__foto {
+    overflow: hidden;
+
+    img {
+      animation: foto-entrar 0.8s $ease-rebote both;
+      transition: transform 1.2s $ease-rebote;
+    }
+
+    &:hover img:not(.is-logo) {
+      transform: scale(1.08);
+    }
+  }
+
+  &__cuerpo > * {
+    animation: subir 0.5s $ease-rebote both;
+
+    @for $i from 2 through 4 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 80}ms;
+      }
+    }
+  }
+}
+
+.badge {
+  animation: subir 0.5s 0.2s $ease-rebote both;
+
+  &--open .badge__punto {
+    animation: latido 1.8s ease-out infinite;
+  }
+}
+
+.datos li {
+  @include transition(transform);
+
+  &:hover {
+    transform: translateX(3px);
+  }
+
+  &:hover lucide-icon {
+    animation: rebote 0.5s $ease-rebote;
+  }
+}
+
+.semana li {
+  @include transition((background-color, transform));
+
+  &:hover:not(.is-hoy) {
+    background-color: rgba($color-brand-primary, 0.04);
+    transform: translateX(2px);
+  }
+}
+
+// Pasos del delivery: aparecen al hacer scroll; el número gira y se pinta al pasar el mouse.
+.paso {
+  @include revelar-al-scroll;
+  @include transition(transform, $duration-base);
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &__num {
+    transition:
+      transform $duration-base $ease-rebote,
+      background-color $duration-base,
+      color $duration-base;
+  }
+
+  &:hover &__num {
+    background-color: $color-brand-primary;
+    color: $color-text-inverse;
+    transform: scale(1.12) rotate(-8deg);
+  }
+}
+
+.barrios {
+  @include revelar-al-scroll;
+
+  &__lista li {
+    cursor: default;
+    @include transition((background-color, color, transform));
+
+    &:hover {
+      background-color: $color-brand-primary;
+      color: $color-text-inverse;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Galería: cada foto aparece al hacer scroll y al pasar el mouse hace zoom con un velo de marca.
+.mosaico__item {
+  @include revelar-al-scroll;
+
+  a {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba($color-brand-primary, 0.35), transparent 60%);
+      opacity: 0;
+      transition: opacity $duration-base;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  img {
+    transition: transform 0.7s $ease-rebote;
+  }
+
+  a:hover img {
+    transform: scale(1.1) rotate(1deg);
+  }
+}
+
+@keyframes latido {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 209, 122, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 0.5rem rgba(95, 209, 122, 0);
+  }
+}
+
+@keyframes foto-entrar {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes rebote {
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+@include reduced-motion {
+  .item,
+  .item__foto,
+  .detalle__foto img,
+  .datos li,
+  .semana li,
+  .paso,
+  .paso__num,
+  .barrios__lista li,
+  .mosaico__item img {
+    transition: none;
+    animation: none;
+    transform: none !important;
+  }
+
+  .detalle__cuerpo > *,
+  .badge,
+  .badge__punto,
+  .item__punto,
+  .datos li lucide-icon {
+    animation: none;
+  }
+}
