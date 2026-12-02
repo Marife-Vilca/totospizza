@@ -300,3 +300,52 @@
     transform: none;
   }
 }
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// "Pide ahora": la vitrina y el panel aparecen al hacer scroll; el precio late para llamar la atención.
+.section-head,
+.showcase,
+.panel {
+  @include revelar-al-scroll;
+}
+
+.showcase__price {
+  display: inline-block;
+  animation: latir 2.6s ease-in-out infinite;
+}
+
+.chip {
+  @include transition((transform, background-color, color));
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.option__img {
+  transition: transform $duration-base $ease-elastic;
+}
+
+.option:hover .option__img {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@keyframes latir {
+  50% {
+    scale: 1.06;
+  }
+}
+
+@include reduced-motion {
+  .showcase__price {
+    animation: none;
+  }
+
+  .option:hover .option__img,
+  .chip:hover {
+    transform: none;
+  }
+}

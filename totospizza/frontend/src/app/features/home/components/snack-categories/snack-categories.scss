@@ -1,4 +1,5 @@
 @use '../../../../../styles/tokens/variables' as *;
+@use '../../../../../styles/mixins' as *;
 
 .explore-menu-section {
   background-color: $color-crema-masa;
@@ -270,4 +271,49 @@
 
 a.menu-item-card__media {
   display: block;
+}
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// Explora el menú: cada tarjeta aparece al hacer scroll, se eleva y su foto hace zoom con giro.
+.explore-header {
+  @include revelar-al-scroll;
+}
+
+.menu-item-card {
+  @include revelar-al-scroll(0%, 30%);
+  transition:
+    transform $duration-slow $ease-rebote,
+    box-shadow $duration-slow $ease-rebote,
+    border-color $duration-base;
+
+  &:hover {
+    box-shadow: 0 18px 32px -20px rgba($color-cafe-tostado, 0.5);
+    transform: translateY(-5px);
+  }
+}
+
+.menu-item-card__img {
+  transition: transform 0.7s $ease-rebote !important;
+}
+
+.menu-item-card:hover .menu-item-card__img {
+  transform: scale(1.1) rotate(-2deg) !important;
+}
+
+.btn-agregar-inline {
+  transition: transform $duration-base $ease-elastic;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+@include reduced-motion {
+  .menu-item-card:hover,
+  .menu-item-card:hover .menu-item-card__img {
+    transform: none !important;
+  }
 }

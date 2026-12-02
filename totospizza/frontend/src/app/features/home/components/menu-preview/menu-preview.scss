@@ -259,3 +259,60 @@
     animation: none;
   }
 }
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// Título y carrusel aparecen al hacer scroll. La tarjeta se eleva, la foto gira un poco y la insignia late.
+.section-head,
+.track {
+  @include revelar-al-scroll;
+}
+
+.card {
+  transition:
+    box-shadow $duration-slow $ease-rebote,
+    transform $duration-slow $ease-rebote;
+
+  &:hover {
+    box-shadow: 0 22px 40px -22px rgba($color-cafe-tostado, 0.5);
+    transform: translateY(-6px);
+  }
+
+  &__media img {
+    transition: transform 0.7s $ease-rebote;
+  }
+
+  &:hover &__media img {
+    transform: scale(1.08) rotate(-2deg);
+  }
+
+  &__badge {
+    animation: latir 2.4s ease-in-out infinite;
+  }
+
+  &__title {
+    @include transition(color);
+  }
+
+  &:hover &__title {
+    color: $color-brand-primary;
+  }
+}
+
+@keyframes latir {
+  50% {
+    scale: 1.08;
+  }
+}
+
+@include reduced-motion {
+  .card__badge {
+    animation: none;
+  }
+
+  .card:hover .card__media img {
+    transform: none;
+  }
+}

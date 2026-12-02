@@ -103,3 +103,48 @@
     line-height: 1.125rem;
   }
 }
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// La franja entra subiendo después del banner; cada ícono salta y gira al pasar el mouse.
+.benefits__card {
+  animation: subir 0.6s 0.25s $ease-rebote both;
+}
+
+.benefit {
+  animation: subir 0.5s $ease-rebote both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{300 + $i * 80}ms;
+    }
+  }
+
+  &__icon {
+    transition: transform $duration-base $ease-elastic;
+  }
+
+  &:hover &__icon {
+    transform: translateY(-3px) rotate(-10deg) scale(1.1);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@include reduced-motion {
+  .benefits__card,
+  .benefit {
+    animation: none;
+  }
+
+  .benefit:hover .benefit__icon {
+    transform: none;
+  }
+}

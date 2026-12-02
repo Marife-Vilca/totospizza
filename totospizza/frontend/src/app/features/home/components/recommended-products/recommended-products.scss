@@ -134,3 +134,27 @@
     transform: none;
   }
 }
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// Antojitos: la sección aparece al hacer scroll y el disco del producto gira al pasar el mouse.
+.section-head,
+.row {
+  @include revelar-al-scroll;
+}
+
+.item:hover .item__disc {
+  rotate: -8deg;
+}
+
+.item__disc {
+  transition: rotate 0.5s $ease-rebote;
+}
+
+@include reduced-motion {
+  .item:hover .item__disc {
+    rotate: none;
+  }
+}

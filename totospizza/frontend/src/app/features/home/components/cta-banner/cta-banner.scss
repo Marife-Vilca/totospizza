@@ -128,3 +128,37 @@
     animation: none;
   }
 }
+
+// ═════════════ Microinteracciones y movimiento ═════════════
+$ease-rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+
+// Banner final: aparece al hacer scroll; la etiqueta late y los beneficios entran escalonados.
+.cta {
+  @include revelar-al-scroll(0%, 30%);
+}
+
+.cta__tag {
+  display: inline-block;
+  animation: latir 2.4s ease-in-out infinite;
+}
+
+.cta__perks > * {
+  @include transition(transform);
+
+  &:hover {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes latir {
+  50% {
+    scale: 1.06;
+  }
+}
+
+@include reduced-motion {
+  .cta__tag {
+    animation: none;
+  }
+}
