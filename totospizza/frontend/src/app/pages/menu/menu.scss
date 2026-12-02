@@ -232,132 +232,6 @@
   }
 }
 
-.porciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $space-3;
-  margin-bottom: $space-4;
-
-  &__titulo {
-    font-size: 0.9375rem;
-    font-weight: $weight-bold;
-  }
-
-  &__opciones {
-    display: flex;
-    gap: $space-2;
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-}
-
-.porcion {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: $space-2;
-  padding: $space-2 $space-4 $space-2 $space-3;
-  border: $border-width solid transparent;
-  border-radius: $radius-pill;
-  background-color: $color-crema-claro;
-  color: $color-text-primary;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  @include transition((background-color, border-color, color));
-  @include focus-ring;
-
-  &:hover {
-    border-color: $color-arena;
-  }
-
-  &__icono {
-    color: $color-marron-suave;
-  }
-
-  &__texto {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-
-    strong {
-      font-size: 0.875rem;
-      font-weight: $weight-semibold;
-    }
-
-    small {
-      color: $color-text-secondary;
-      font-size: 0.75rem;
-    }
-  }
-
-  &.is-activa {
-    border-color: $color-marron-suave;
-    background-color: $color-marron-suave;
-    color: $color-text-inverse;
-
-    .porcion__icono,
-    small {
-      color: rgba($color-blanco, 0.85);
-    }
-  }
-}
-
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $space-2;
-  margin-bottom: $space-5;
-}
-
-.filtro {
-  height: 2.25rem;
-  padding-inline: $space-4;
-  border: $border-width solid transparent;
-  border-radius: $radius-pill;
-  background-color: $color-crema-claro;
-  color: $color-text-primary;
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: $weight-medium;
-  cursor: pointer;
-  @include transition((background-color, color, border-color));
-  @include focus-ring;
-
-  &:hover {
-    border-color: $color-arena;
-  }
-
-  &.is-activo {
-    border-color: $color-brand-primary;
-    background-color: $tint-rojo-8;
-    color: $color-brand-primary;
-  }
-}
-
-.limpiar {
-  padding: 0 $space-2;
-  border: 0;
-  background: none;
-  color: $color-brand-primary;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: $weight-semibold;
-  cursor: pointer;
-  @include focus-ring;
-
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-}
-
 .grilla {
   display: grid;
   gap: $space-3;
@@ -377,7 +251,7 @@
   }
 
   @include up(xl) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $space-5;
   }
 
   &.es-lista {

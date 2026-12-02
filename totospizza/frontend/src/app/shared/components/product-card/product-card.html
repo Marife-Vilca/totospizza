@@ -6,7 +6,16 @@
       <span class="card__placeholder"><lucide-icon [img]="PizzaIcon" [size]="56" [strokeWidth]="1" aria-hidden="true"></lucide-icon></span>
     }
     @if (producto().destacado) {
-      <span class="card__badge">Favorito</span>
+      <span class="card__badge">
+        <lucide-icon [img]="FavoriteIcon" [size]="13" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+        Favorita
+      </span>
+    }
+    @if (calificacion(); as c) {
+      <span class="card__rating">
+        <lucide-icon class="card__star" [img]="StarIcon" [size]="13" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+        {{ c.nota }} <span class="card__rating-total">· {{ c.total }}</span>
+      </span>
     }
   </a>
 
@@ -22,19 +31,37 @@
     </h3>
     <p class="card__desc">{{ producto().descripcion }}</p>
 
+    @if (insignias().length > 0) {
+      <ul class="card__tags" aria-label="Alérgenos y características">
+        @for (i of insignias(); track i.texto) {
+          <li class="tag" [attr.data-tono]="i.tono">
+            <lucide-icon [img]="i.icono" [size]="12" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+            {{ i.texto }}
+          </li>
+        }
+      </ul>
+    }
 
     <div class="card__footer">
-      <div class="card__precio">
-        <p class="card__price"><small>Desde</small> {{ precio() }}</p>
-      </div>
+      <p class="card__price"><small>Desde</small> {{ precio() }}</p>
 
-      <button type="button" class="card__add" [class.is-ok]="agregado()" [disabled]="ocupado()" (click)="agregar()" [attr.aria-label]="'Agregar ' + producto().nombre + ' al carrito'" [attr.aria-busy]="ocupado()">
+      <button
+        type="button"
+        class="card__add"
+        [class.is-ok]="agregado()"
+        [disabled]="ocupado()"
+        (click)="agregar()"
+        [attr.aria-label]="'Agregar ' + producto().nombre + ' al carrito'"
+        [attr.aria-busy]="ocupado()"
+      >
         @if (ocupado()) {
-          <lucide-icon class="card__spin" [img]="LoadingIcon" [size]="20" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+          <lucide-icon class="card__spin" [img]="LoadingIcon" [size]="18" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
         } @else if (agregado()) {
-          <lucide-icon [img]="CheckIcon" [size]="20" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+          <lucide-icon class="card__pop" [img]="CheckIcon" [size]="18" [strokeWidth]="2.4" aria-hidden="true"></lucide-icon>
+          <span class="card__add-text" aria-hidden="true">Listo</span>
         } @else {
-          <lucide-icon [img]="PlusIcon" [size]="20" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+          <lucide-icon class="card__plus" [img]="PlusIcon" [size]="18" [strokeWidth]="2.4" aria-hidden="true"></lucide-icon>
+          <span class="card__add-text" aria-hidden="true">Agregar</span>
         }
       </button>
     </div>

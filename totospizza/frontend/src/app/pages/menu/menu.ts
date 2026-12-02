@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { rxResource, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArrowDownUp, ChevronDown, LayoutGrid, LucideAngularModule, RefreshCw, Rows3, Search, SearchX, User, Users, X } from 'lucide-angular';
+import { ArrowDownUp, ChevronDown, LayoutGrid, LucideAngularModule, RefreshCw, Rows3, Search, SearchX, X } from 'lucide-angular';
 import { debounceTime, distinctUntilChanged, timeout } from 'rxjs';
 import { peticionSilenciosa } from '../../core/interceptors/http-context';
 import type { FiltroMenu, ProductoResumenResponse } from '../../core/models/api';
@@ -13,6 +13,8 @@ import { ProductInfoDialog } from '../../shared/components/product-info-dialog/p
 const TAMANO_PAGINA = 100;
 const ESPERA_MAXIMA_MS = 15_000;
 const CLAVE_VISTA = 'toto.menu.vista';
+/** Categoría que se muestra al entrar al menú. */
+const CATEGORIA_INICIAL = 'pizzas';
 
 type Vista = 'grilla' | 'lista';
 
@@ -30,18 +32,12 @@ export class Menu {
 
   private readonly params = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
 
-  protected readonly categoria = computed(() => this.params().get('categoria') ?? '');
-  protected readonly etiqueta = computed(() => this.params().get('etiqueta') ?? '');
+  protected readonly categoria = computed(() => this.params().get('categoria') || CATEGORIA_INICIAL);
   protected readonly busqueda = computed(() => this.params().get('q') ?? '');
-  protected readonly tamanoPizza = computed(() => {
-    const valor = Number(this.params().get('tamano'));
-    return Number.isInteger(valor) && valor > 0 ? valor : null;
-  });
   protected readonly orden = computed<OrdenMenu>(() => {
     const valor = this.params().get('orden');
     return esOrdenMenu(valor) ? valor : 'recomendado';
   });
-  protected readonly hayFiltros = computed(() => !!(this.categoria() || this.etiqueta() || this.busqueda() || this.tamanoPizza()));
 
   protected readonly texto = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
   protected readonly vista = signal<Vista>(leerVista());
@@ -55,17 +51,18 @@ export class Menu {
   protected readonly resultados = rxResource({
     params: () =>
       ({
-        categoria: this.categoria() || undefined,
-        etiqueta: this.etiqueta() || undefined,
+        categoria: this.categoria(),
         q: this.busqueda() || undefined,
-        tamanoPizza: this.tamanoPizza() ?? undefined,
         tamano: TAMANO_PAGINA,
       }) satisfies FiltroMenu,
     stream: ({ params }) => this.api.menu(params, { context: peticionSilenciosa() }).pipe(timeout(ESPERA_MAXIMA_MS)),
   });
 
   protected readonly respuesta = computed(() => this.resultados.value());
-  protected readonly tamanos = computed(() => this.filtros.value()?.tamanos ?? []);
+  protected readonly categorias = computed(() => this.filtros.value()?.categorias ?? []);
+  protected readonly nombreCategoria = computed(
+    () => this.categorias().find((c) => c.slug === this.categoria())?.nombre.toLowerCase() ?? 'productos',
+  );
   protected readonly productos = computed(() => ordenarMenu(this.respuesta()?.contenido ?? [], this.orden()));
   protected readonly cargando = this.resultados.isLoading;
   protected readonly incompleto = computed(() => {
@@ -84,8 +81,6 @@ export class Menu {
   protected readonly ChevronIcon = ChevronDown;
   protected readonly GridIcon = LayoutGrid;
   protected readonly ListIcon = Rows3;
-  protected readonly PersonIcon = User;
-  protected readonly GroupIcon = Users;
 
   constructor() {
     toObservable(this.texto)
@@ -118,20 +113,7 @@ export class Menu {
   }
 
   protected elegirCategoria(slug: string): void {
-    this.navegar({ categoria: slug || null });
-  }
-
-  protected alternarTamano(id: number): void {
-    this.navegar({ tamano: this.tamanoPizza() === id ? null : String(id) });
-  }
-
-  protected personas(min: number, max: number): string {
-    if (min === max) return min === 1 ? '1 persona' : `${min} personas`;
-    return `${min} a ${max} personas`;
-  }
-
-  protected alternarEtiqueta(slug: string): void {
-    this.navegar({ etiqueta: this.etiqueta() === slug ? null : slug });
+    this.navegar({ categoria: slug === CATEGORIA_INICIAL ? null : slug });
   }
 
   protected cambiarOrden(evento: Event): void {
@@ -147,10 +129,10 @@ export class Menu {
     }
   }
 
-  protected limpiar(): void {
+  protected limpiarBusqueda(): void {
     this.texto.set('');
     this.buscando.set(false);
-    this.navegar({ categoria: null, etiqueta: null, q: null, tamano: null });
+    this.navegar({ q: null });
   }
 
   protected reintentar(): void {

@@ -3,8 +3,7 @@
 <div class="barra">
   <div class="wrap">
     <nav class="tabs" aria-label="Categorías">
-      <button type="button" class="tab" [class.is-activa]="!categoria()" [attr.aria-pressed]="!categoria()" (click)="elegirCategoria('')">Ver todo</button>
-      @for (c of filtros.value()?.categorias ?? []; track c.id) {
+      @for (c of categorias(); track c.id) {
         <button type="button" class="tab" [class.is-activa]="categoria() === c.slug" [attr.aria-pressed]="categoria() === c.slug" (click)="elegirCategoria(c.slug)">{{ c.nombre }}</button>
       }
     </nav>
@@ -15,7 +14,7 @@
   <div class="herramientas">
     <h2 class="herramientas__conteo">
       @if (respuesta(); as r) {
-        {{ r.totalElementos }} {{ r.totalElementos === 1 ? 'resultado' : 'resultados' }}
+        {{ r.totalElementos }} {{ r.totalElementos === 1 ? 'resultado' : nombreCategoria() }}
       } @else {
         Cargando…
       }
@@ -60,34 +59,6 @@
     </div>
   </div>
 
-  @if (tamanos().length > 0) {
-    <div class="porciones" role="group" aria-labelledby="porciones-titulo">
-      <span id="porciones-titulo" class="porciones__titulo">¿Para cuántos?</span>
-      <div class="porciones__opciones">
-        @for (t of tamanos(); track t.id) {
-          <button type="button" class="porcion" [class.is-activa]="tamanoPizza() === t.id" [attr.aria-pressed]="tamanoPizza() === t.id" (click)="alternarTamano(t.id)">
-            <lucide-icon class="porcion__icono" [img]="t.personasMax > 1 ? GroupIcon : PersonIcon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
-            <span class="porcion__texto">
-              <strong>{{ personas(t.personasMin, t.personasMax) }}</strong>
-              <small>{{ t.nombre }}, {{ t.diametroCm }} cm</small>
-            </span>
-          </button>
-        }
-      </div>
-    </div>
-  }
-
-  @if ((filtros.value()?.etiquetas?.length ?? 0) > 0) {
-    <div class="filtros" role="group" aria-label="Filtrar por">
-      @for (e of filtros.value()?.etiquetas ?? []; track e.id) {
-        <button type="button" class="filtro" [class.is-activo]="etiqueta() === e.slug" [attr.aria-pressed]="etiqueta() === e.slug" (click)="alternarEtiqueta(e.slug)">{{ e.nombre }}</button>
-      }
-      @if (hayFiltros()) {
-        <button type="button" class="limpiar" (click)="limpiar()">Limpiar filtros</button>
-      }
-    </div>
-  }
-
   @if (resultados.error()) {
     <div class="estado" role="alert">
       <p class="estado__titulo">No pudimos cargar el menú</p>
@@ -108,17 +79,19 @@
       <div class="estado">
         <lucide-icon class="estado__icono" [img]="EmptyIcon" [size]="40" [strokeWidth]="1.2" aria-hidden="true"></lucide-icon>
         <p class="estado__titulo">No encontramos productos</p>
-        <p class="estado__texto">Prueba con otro nombre o quita algún filtro.</p>
-        <button type="button" class="btn btn--secondary" (click)="limpiar()">Limpiar filtros</button>
+        <p class="estado__texto">Prueba con otro nombre o revisa otra categoría.</p>
+        @if (busqueda()) {
+          <button type="button" class="btn btn--secondary" (click)="limpiarBusqueda()">Borrar búsqueda</button>
+        }
       </div>
     } @else {
       <ul class="grilla" [class.es-lista]="vista() === 'lista'" [class.is-cargando]="cargando()">
-        @for (producto of productos(); track producto.id) {
-          <li><app-product-card [producto]="producto" [vista]="vista()" [conInfo]="true" [tamanoSugerido]="tamanoPizza()" (informacion)="infoProducto.set($event)" /></li>
+        @for (producto of productos(); track producto.id; let i = $index) {
+          <li [style.--i]="i"><app-product-card [producto]="producto" [vista]="vista()" [conInfo]="true" (informacion)="infoProducto.set($event)" /></li>
         }
       </ul>
       @if (incompleto()) {
-        <p class="aviso-corte">Mostramos los primeros {{ productos().length }} productos. Usa los filtros o la búsqueda para ver el resto.</p>
+        <p class="aviso-corte">Mostramos los primeros {{ productos().length }} productos. Usa la búsqueda para ver el resto.</p>
       }
     }
   }
