@@ -9,15 +9,14 @@
   color: panel.$text-primary;
 }
 
+// Columna derecha: barra superior blanca (fija) y debajo el cuerpo sobre fondo crema.
 .dashboard {
   display: flex;
   flex-direction: column;
-  gap: $space-5;
   min-height: 100dvh;
-  padding: $space-6 $container-gutter $space-9;
 
   @include up(lg) {
-    padding: 1.75rem 2.125rem $space-9 calc(15rem + 2.125rem);
+    padding-left: 15rem;
   }
 
   &__content {
@@ -25,6 +24,11 @@
     flex-direction: column;
     gap: $space-5;
     min-width: 0;
+    padding: $space-5 $container-gutter $space-9;
     outline: none;
+
+    @include up(lg) {
+      padding: 1.75rem 2.125rem $space-9;
+    }
   }
 }

@@ -1,17 +1,9 @@
 <div class="scrim" (click)="closed.emit()" aria-hidden="true"></div>
 
 <aside class="sidebar" aria-label="Panel lateral">
-  <div class="sidebar__brand">
-    <a routerLink="/" class="sidebar__brand-link" aria-label="Toto's Pizza, ir al sitio">
-      <span class="sidebar__logo-badge" aria-hidden="true">
-        <img src="images/logo-totosm-sin-fondo.png" alt="" width="227" height="241" />
-      </span>
-      <span class="sidebar__brand-title">Toto's Pizza</span>
-    </a>
-    <button type="button" class="sidebar__close" (click)="closed.emit()" aria-label="Cerrar menú">
-      <lucide-icon [img]="CloseIcon" [size]="20" [strokeWidth]="1.6" aria-hidden="true"></lucide-icon>
-    </button>
-  </div>
+  <button type="button" class="sidebar__close" (click)="closed.emit()" aria-label="Cerrar menú">
+    <lucide-icon [img]="CloseIcon" [size]="20" [strokeWidth]="1.6" aria-hidden="true"></lucide-icon>
+  </button>
 
   <div class="sidebar__profile">
     <span class="sidebar__avatar" aria-hidden="true">{{ initials() }}</span>
