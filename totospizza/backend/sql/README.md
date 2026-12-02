@@ -36,11 +36,26 @@ pgAdmin con la URL pública de *Postgres → Connect*). Orden recomendado por la
 Las contraseñas van cifradas con BCrypt (`contrasena_hash`). Lo más simple: crea los usuarios desde la web
 (registro de clientes y "Empleados" en el panel admin).
 
+## Carga completa (carta artesanal + historial de ventas)
+
+`carga-completa/totospizza_carga_completa.sql` deja el sistema listo para usar todas las funciones:
+3 sedes de Ica, 11 pizzas artesanales × 3 tamaños, antojitos, bebidas, 19 promociones, personal por sede,
+13 clientes, ~460 pedidos de los últimos 90 días (pagos, entregas, reseñas, finanzas), turnos,
+pagos a motorizados y pedidos en curso de hoy para cocina, mostrador y reparto.
+
+- Se ejecuta **una sola vez**, después de que el backend creó las tablas y el admin.
+- Si la base ya tiene productos o sedes, se detiene sin cambiar nada.
+- En Railway también se puede cargar sin pgAdmin: la misma carga está en `src/main/resources/db/carga/V106__carga_completa.sql`
+  y corre sola si el backend tiene la variable `SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/carga`.
+  **Después de cargar, no borres esa variable** (Flyway la necesita para validar) y la próxima migración será `V107`.
+- Clave de los usuarios nuevos: `Toto1234` (`pizzero@`, `despachador@`, `motorizado@`, `cliente@totospizza.pe`).
+
 ## Carpetas
 
 | Carpeta | Uso |
 |---|---|
 | `local/` | Crear roles y base en pgAdmin (solo la primera vez, ver abajo) |
+| `carga-completa/` | Script único para cargar todo en Railway o local |
 | `ejemplos-datos-prueba/` | Datos ficticios de ejemplo. **No se ejecutan solos**; sirven de modelo de `INSERT` o para una demo rápida (correr `01`, `02`, `03` en ese orden) |
 
 ## Base local con pgAdmin (solo la primera vez)
