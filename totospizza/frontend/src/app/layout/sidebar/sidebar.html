@@ -13,13 +13,25 @@
     </button>
   </div>
 
+  <div class="sidebar__profile">
+    <span class="sidebar__avatar" aria-hidden="true">{{ initials() }}</span>
+    <strong class="sidebar__name">{{ userName() }}</strong>
+    @if (userRole()) {
+      <span class="sidebar__role">{{ userRole() }}</span>
+    }
+    <span class="sidebar__status">
+      <span class="status-dot" aria-hidden="true"></span>
+      En línea
+    </span>
+  </div>
+
   <nav class="sidebar__nav" aria-label="Secciones">
     @for (item of items(); track item.route) {
       @if (item.section) {
         <p class="sidebar__section">{{ item.section }}</p>
       }
       <a
-        class="sidebar__nav-item"
+        class="sidebar__item"
         [routerLink]="item.route"
         routerLinkActive="is-active"
         ariaCurrentWhenActive="page"
@@ -29,34 +41,19 @@
         @if (item.icon) {
           <lucide-icon class="sidebar__icon" [img]="item.icon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
         }
-        <span>{{ item.label }}</span>
-        <span class="sidebar__active-pill" aria-hidden="true"></span>
+        <span class="sidebar__label">{{ item.label }}</span>
       </a>
     }
   </nav>
 
-  <div class="sidebar__session">
-    <p class="sidebar__session-status">
-      <span class="status-dot" aria-hidden="true"></span>
-      Sesión activa
-    </p>
-    <div class="sidebar__user">
-      <span class="sidebar__avatar" aria-hidden="true">{{ initials() }}</span>
-      <span class="sidebar__user-text">
-        <strong>{{ userName() }}</strong>
-        @if (userRole()) {
-          <span>{{ userRole() }}</span>
-        }
-      </span>
-    </div>
+  <div class="sidebar__footer">
+    <a class="sidebar__item" routerLink="/" (click)="closed.emit()">
+      <lucide-icon class="sidebar__icon" [img]="HomeIcon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
+      <span class="sidebar__label">Ir al inicio</span>
+    </a>
+    <button type="button" class="sidebar__item sidebar__item--logout" (click)="logout.emit()">
+      <lucide-icon class="sidebar__icon" [img]="LogoutIcon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
+      <span class="sidebar__label">Cerrar sesión</span>
+    </button>
   </div>
-
-  <a class="sidebar__logout sidebar__inicio" routerLink="/" (click)="closed.emit()">
-    <lucide-icon [img]="HomeIcon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
-    Ir al inicio
-  </a>
-  <button type="button" class="sidebar__logout" (click)="logout.emit()">
-    <lucide-icon [img]="LogoutIcon" [size]="18" [strokeWidth]="1.8" aria-hidden="true"></lucide-icon>
-    Cerrar sesión
-  </button>
 </aside>
