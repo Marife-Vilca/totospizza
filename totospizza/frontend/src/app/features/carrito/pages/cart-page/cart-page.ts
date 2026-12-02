@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Bike, LucideAngularModule, MapPin, Minus, Pizza, Plus, ShoppingBag, Store, Trash2, X } from 'lucide-angular';
+import { Bike, LucideAngularModule, MapPin, Minus, Pencil, Pizza, Plus, ShoppingBag, Store, Trash2, X } from 'lucide-angular';
 import { catchError, finalize, of } from 'rxjs';
 import { peticionSilenciosa } from '../../../../core/interceptors/http-context';
 import { PublicoApi } from '../../../../core/services/api/publico.api';
@@ -12,10 +12,11 @@ import { CANTIDAD_MAXIMA_ITEM, CartService, type LineaCarrito } from '../../../.
 import { EntregaService } from '../../../../core/services/entrega.service';
 import { COSTO_DELIVERY_BASE_DEFECTO, ENVIO_GRATIS_DESDE_DEFECTO, calcularEnvio, redondear } from '../../../../core/utils/envio';
 import { formatearSoles } from '../../../../core/utils/money';
+import { imagenDeLinea } from '../../../../core/utils/producto-imagen';
 import { EntregaDialog, type AccionEntrega } from '../../../../shared/components/entrega-dialog/entrega-dialog';
 import { ProductCard } from '../../../../shared/components/product-card/product-card';
 
-const MAX_ACOMPANANTES = 8;
+const MAX_ACOMPANANTES = 6;
 
 @Component({
   selector: 'app-cart-page',
@@ -43,7 +44,11 @@ export class CartPage {
   );
 
   protected readonly lineas = computed(() =>
-    this.cart.lineas().map((l) => ({ ...l, slug: l.slug ?? this.slugPorNombre().get(l.nombre.toLowerCase()) ?? null })),
+    this.cart.lineas().map((l) => {
+      // Una pizza armada nunca enlaza al producto del menú aunque se llame igual ("Andina"): se edita en el armador.
+      const slug = l.esPizzaPersonalizada ? null : (l.slug ?? this.slugPorNombre().get(l.nombre.toLowerCase()) ?? null);
+      return { ...l, slug, imagenUrl: imagenDeLinea({ nombre: l.nombre, imagenUrl: l.imagenUrl, slug }), edicion: rutaEdicion(l) };
+    }),
   );
 
   protected readonly acompanantes = computed(() => {
@@ -85,6 +90,7 @@ export class CartPage {
   protected readonly StoreIcon = Store;
   protected readonly BikeIcon = Bike;
   protected readonly PinIcon = MapPin;
+  protected readonly EditIcon = Pencil;
 
   protected cambiarCantidad(linea: LineaCarrito, delta: number): void {
     this.ejecutar(linea.clave, this.cart.cambiarCantidad(linea, linea.cantidad + delta));
@@ -107,4 +113,11 @@ export class CartPage {
     this.ocupado.set(clave);
     accion$.pipe(finalize(() => this.ocupado.set(null))).subscribe({ error: () => undefined });
   }
+}
+
+/** Parámetros para abrir "Arma tu pizza" con la pizza de esta línea; null si no es una pizza armada. */
+function rutaEdicion(linea: LineaCarrito): Record<string, number> | null {
+  if (!linea.esPizzaPersonalizada) return null;
+  if (linea.indice !== null) return { editarLocal: linea.indice };
+  return linea.itemId !== null && linea.pizzaId !== null ? { editar: linea.itemId, pizza: linea.pizzaId } : null;
 }

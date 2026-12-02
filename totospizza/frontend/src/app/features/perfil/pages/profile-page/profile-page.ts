@@ -8,6 +8,7 @@ import { ToastService } from '../../../../core/services/toast.service';
 import { mensajeDeError } from '../../../../core/utils/api-exception';
 import { AccountShell } from '../../../../shared/components/account-shell/account-shell';
 import { DireccionDialog } from '../../components/direccion-dialog/direccion-dialog';
+import { MisPizzas } from '../../components/mis-pizzas/mis-pizzas';
 import { PasswordForm } from '../../components/password-form/password-form';
 import { ProfileForm } from '../../components/profile-form/profile-form';
 
@@ -21,7 +22,7 @@ const ICONO_ETIQUETA: Readonly<Record<string, LucideIconData>> = {
 /** "Mi perfil": datos personales, direcciones guardadas y seguridad. */
 @Component({
   selector: 'app-profile-page',
-  imports: [LucideAngularModule, AccountShell, ProfileForm, PasswordForm, DireccionDialog],
+  imports: [LucideAngularModule, AccountShell, ProfileForm, PasswordForm, DireccionDialog, MisPizzas],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -61,14 +61,15 @@ function aInsignia(etiqueta: EtiquetaResponse): Insignia {
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.es-lista]': "vista() === 'lista'" },
+  host: { '[class.es-lista]': "vista() === 'lista'", '[class.es-mini]': "vista() === 'mini'" },
 })
 export class ProductCard {
   private readonly agregarRapido = inject(AgregarRapidoService);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly producto = input.required<ProductoResumenResponse>();
-  readonly vista = input<'grilla' | 'lista'>('grilla');
+  /** grilla y lista: menú. mini: fila compacta (foto, nombre, precio y +), por ejemplo en el carrito. */
+  readonly vista = input<'grilla' | 'lista' | 'mini'>('grilla');
   readonly tamanoSugerido = input<number | null>(null);
   readonly conInfo = input(false);
   readonly informacion = output<ProductoResumenResponse>();

@@ -1,0 +1,46 @@
+@if (recurso.isLoading() && !recurso.value()) {
+  <p class="mis-pizzas__estado">Cargando tus pizzas…</p>
+} @else if (recurso.error()) {
+  <p class="mis-pizzas__estado">No pudimos cargar tus pizzas. <button type="button" class="mis-pizzas__reintentar" (click)="recurso.reload()">Reintentar</button></p>
+} @else if (pizzas().length === 0) {
+  <div class="mis-pizzas__vacio">
+    <p>Aún no armas ninguna pizza. Elige tamaño, masa e ingredientes y guárdala con tu nombre.</p>
+    <a routerLink="/arma-tu-pizza" class="btn btn--primary btn--sm">Arma tu pizza</a>
+  </div>
+} @else {
+  <ul class="mis-pizzas">
+    @for (p of pizzas(); track p.id; let i = $index) {
+      <li class="pizza" [style.--i]="i">
+        <img class="pizza__foto" [src]="imagen" alt="" width="64" height="64" loading="lazy" />
+        <div class="pizza__texto">
+          <p class="pizza__nombre">{{ p.nombre }}</p>
+          <p class="pizza__detalle">{{ p.detalle }}</p>
+          <p class="pizza__precio">{{ soles(p.precio) }}</p>
+        </div>
+        <div class="pizza__acciones">
+          <a class="pizza__editar" routerLink="/arma-tu-pizza" [queryParams]="{ pizza: p.id }" [attr.aria-label]="'Editar ' + p.nombre">
+            <lucide-icon [img]="EditIcon" [size]="15" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+            Editar
+          </a>
+          <button
+            type="button"
+            class="pizza__agregar"
+            [class.is-ok]="agregada() === p.id"
+            [disabled]="agregando() !== null"
+            (click)="pedirOtraVez(p)"
+            [attr.aria-label]="'Agregar ' + p.nombre + ' al carrito'"
+          >
+            @if (agregando() === p.id) {
+              <lucide-icon class="pizza__girar" [img]="LoadingIcon" [size]="15" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+            } @else if (agregada() === p.id) {
+              <lucide-icon [img]="CheckIcon" [size]="15" [strokeWidth]="2.4" aria-hidden="true"></lucide-icon>
+            } @else {
+              <lucide-icon [img]="PlusIcon" [size]="15" [strokeWidth]="2.4" aria-hidden="true"></lucide-icon>
+            }
+            Pedir otra vez
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}

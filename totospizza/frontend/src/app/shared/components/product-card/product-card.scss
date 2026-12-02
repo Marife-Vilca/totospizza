@@ -373,6 +373,76 @@ $tonos: (
   }
 }
 
+// ── Vista mini (acompañamientos del carrito) ─────────────
+:host(.es-mini) {
+  .card {
+    flex-direction: row;
+    align-items: center;
+    border-radius: $radius-md;
+
+    &:hover,
+    &:focus-within {
+      box-shadow: 0 10px 20px -14px rgba($color-cafe-tostado, 0.45);
+      transform: translateY(-2px);
+    }
+  }
+
+  .card__media {
+    width: 3.5rem;
+    margin: $space-2;
+    aspect-ratio: 1;
+    border-radius: $radius-sm;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .card__badge,
+  .card__rating,
+  .card__info,
+  .card__desc,
+  .card__tags,
+  .card__price small,
+  .card__add-text {
+    display: none;
+  }
+
+  .card__body {
+    flex-direction: row;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-3 $space-2 0;
+  }
+
+  .card__title {
+    display: -webkit-box;
+    flex: 1;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .card__footer {
+    flex: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .card__price {
+    font-size: 0.9375rem;
+  }
+
+  .card__add {
+    height: 2rem;
+    padding: 0 0.4375rem;
+  }
+}
+
 // En pantallas táctiles no hay hover: el botón muestra solo el "+".
 @media (hover: none) {
   .card:hover {

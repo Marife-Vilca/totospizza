@@ -36,6 +36,8 @@
               </ng-template>
               @if (linea.slug) {
                 <a class="linea__foto" [routerLink]="['/menu', linea.slug]" tabindex="-1" aria-hidden="true"><ng-container [ngTemplateOutlet]="foto" /></a>
+              } @else if (linea.edicion) {
+                <a class="linea__foto" routerLink="/arma-tu-pizza" [queryParams]="linea.edicion" tabindex="-1" aria-hidden="true"><ng-container [ngTemplateOutlet]="foto" /></a>
               } @else {
                 <span class="linea__foto"><ng-container [ngTemplateOutlet]="foto" /></span>
               }
@@ -43,6 +45,8 @@
               <div class="linea__texto">
                 @if (linea.slug) {
                   <a class="linea__nombre linea__nombre--enlace" [routerLink]="['/menu', linea.slug]">{{ linea.nombre }}</a>
+                } @else if (linea.edicion) {
+                  <a class="linea__nombre linea__nombre--enlace" routerLink="/arma-tu-pizza" [queryParams]="linea.edicion">{{ linea.nombre }}</a>
                 } @else {
                   <p class="linea__nombre">{{ linea.nombre }}</p>
                 }
@@ -53,6 +57,12 @@
                   <p class="linea__notas">Nota: {{ linea.notas }}</p>
                 }
                 <p class="linea__unitario">{{ soles(linea.precioUnitario) }} c/u</p>
+                @if (linea.edicion) {
+                  <a class="linea__editar" routerLink="/arma-tu-pizza" [queryParams]="linea.edicion">
+                    <lucide-icon [img]="EditIcon" [size]="14" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+                    Editar pizza
+                  </a>
+                }
               </div>
 
               <div class="contador" role="group" [attr.aria-label]="'Cantidad de ' + linea.nombre">
@@ -90,11 +100,11 @@
           <section class="acompanar" aria-labelledby="acompanar-titulo">
             <div class="acompanar__cabecera">
               <h2 id="acompanar-titulo" class="acompanar__titulo">¿Algo para acompañar?</h2>
-              <p class="acompanar__texto">Bebidas y salsas para completar tu pedido. Pulsa + y se suman al carrito.</p>
+              <p class="acompanar__texto">Pulsa + y se suman a tu pedido.</p>
             </div>
             <ul class="acompanar__fila">
-              @for (p of acompanantes(); track p.id) {
-                <li class="acompanar__item"><app-product-card [producto]="p" /></li>
+              @for (p of acompanantes(); track p.id; let i = $index) {
+                <li [style.--i]="i"><app-product-card [producto]="p" vista="mini" /></li>
               }
             </ul>
           </section>

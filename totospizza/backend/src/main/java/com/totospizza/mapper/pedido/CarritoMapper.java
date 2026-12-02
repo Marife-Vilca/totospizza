@@ -17,6 +17,7 @@ public interface CarritoMapper {
     @Mapping(target = "nombre", expression = "java(MapeoUtils.nombreItem(item))")
     @Mapping(target = "descripcion", expression = "java(MapeoUtils.descripcionItem(item))")
     @Mapping(target = "imagenUrl", expression = "java(MapeoUtils.imagenItem(item))")
+    @Mapping(target = "pizzaPersonalizadaId", source = "pizzaPersonalizada.id")
     @Mapping(target = "tamano", source = "tamano.nombre")
     @Mapping(target = "tipoMasa", source = "tipoMasa.nombre")
     @Mapping(target = "subtotal", expression = "java(MapeoUtils.subtotalItem(item))")

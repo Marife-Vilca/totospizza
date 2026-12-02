@@ -210,41 +210,71 @@
   }
 }
 
+.linea__editar {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: $space-2;
+  padding: 0.25rem 0.75rem;
+  border: $border-width solid $color-brand-primary;
+  border-radius: $radius-pill;
+  color: $color-brand-primary;
+  font-size: 0.8125rem;
+  font-weight: $weight-semibold;
+  text-decoration: none;
+  @include transition((background-color, color));
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-brand-primary;
+    color: $color-text-inverse;
+  }
+}
+
 .acompanar {
+  // Sección secundaria y compacta: no debe competir con los productos del carrito.
+  padding: $space-4;
+  border: $border-width dashed $color-border-default;
+  border-radius: $radius-lg;
+  background-color: rgba($color-crema-claro, 0.6);
+
   &__cabecera {
-    margin-bottom: $space-4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 $space-3;
+    margin-bottom: $space-3;
   }
 
   &__titulo {
     margin: 0;
     font-family: $font-titulos;
-    font-size: 1.625rem;
+    font-size: 1.25rem;
     font-weight: 400;
   }
 
   &__texto {
-    margin: $space-1 0 0;
+    margin: 0;
     color: $color-text-secondary;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
   }
 
   &__fila {
     display: grid;
-    grid-auto-columns: minmax(11rem, 13rem);
-    grid-auto-flow: column;
-    gap: $space-3;
+    gap: $space-2;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
-    padding: 0 0 $space-3;
-    overflow-x: auto;
+    padding: 0;
     list-style: none;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-color: $color-arena transparent;
-    scrollbar-width: thin;
-  }
 
-  &__item {
-    scroll-snap-align: start;
+    @include up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include up(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 }
 

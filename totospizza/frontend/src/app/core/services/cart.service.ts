@@ -28,6 +28,10 @@ export interface LineaCarrito {
   readonly precioUnitario: number;
   readonly subtotal: number;
   readonly notas: string | null;
+  /** Pizza armada por el cliente (se puede reabrir en "Arma tu pizza" para editarla). */
+  readonly esPizzaPersonalizada: boolean;
+  /** Id de la pizza guardada en el backend; en el carrito de invitado es null (la receta vive en el ítem local). */
+  readonly pizzaId: number | null;
 }
 
 export const CANTIDAD_MAXIMA_ITEM = 20;
@@ -75,6 +79,8 @@ export class CartService {
           precioUnitario: item.precioUnitario,
           subtotal: redondear(item.precioUnitario * item.solicitud.cantidad),
           notas: item.solicitud.notas ?? null,
+          esPizzaPersonalizada: !!item.pizza,
+          pizzaId: null,
         }))
       : (this._carrito()?.items ?? []).map(lineaDelBackend),
   );
@@ -124,6 +130,29 @@ export class CartService {
       switchMap((guardada) => this.api.agregarAlCarrito({ pizzaPersonalizadaId: guardada.id, cantidad })),
       tap((c) => this._carrito.set(c)),
       map(() => undefined),
+    );
+  }
+
+  /** Receta de una pizza armada en el carrito de invitado (para editarla en "Arma tu pizza"). */
+  pizzaDeInvitado(indice: number): PizzaPersonalizadaRequest | null {
+    return this._invitado()[indice]?.pizza ?? null;
+  }
+
+  /**
+   * Cambia una pizza armada que ya está en el carrito por su versión editada.
+   * La pizza anterior no se modifica (los pedidos antiguos la siguen mostrando igual):
+   * se guarda la nueva, se agrega y recién entonces se quita la anterior, así nunca se pierde.
+   */
+  reemplazarPizzaPersonalizada(linea: LineaCarrito, pizza: PizzaPersonalizadaRequest, cantidad: number, referencia: ReferenciaItem): Observable<void> {
+    if (linea.indice !== null) {
+      this.guardarInvitado(
+        this._invitado().map((item, i) => (i === linea.indice ? { ...referencia, solicitud: { cantidad }, pizza } : item)),
+      );
+      return of(undefined);
+    }
+    const itemAnterior = linea.itemId;
+    return this.agregarPizzaPersonalizada(pizza, cantidad, referencia).pipe(
+      switchMap(() => (itemAnterior === null ? of(undefined) : this.quitar(itemAnterior).pipe(map(() => undefined)))),
     );
   }
 
@@ -238,6 +267,8 @@ function lineaDelBackend(item: ItemCarritoResponse): LineaCarrito {
     precioUnitario: item.precioUnitario,
     subtotal: item.subtotal,
     notas: item.notas,
+    esPizzaPersonalizada: item.pizzaPersonalizadaId != null,
+    pizzaId: item.pizzaPersonalizadaId ?? null,
   };
 }
 

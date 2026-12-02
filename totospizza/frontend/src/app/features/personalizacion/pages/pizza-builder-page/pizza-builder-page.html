@@ -1,8 +1,19 @@
 <div class="wrap armador">
   <header class="armador__cabecera">
-    <h1 class="armador__titulo">Arma tu pizza</h1>
+    <h1 class="armador__titulo">{{ editando ? 'Edita tu pizza' : 'Arma tu pizza' }}</h1>
     <p class="armador__bajada">Cinco pasos y la ves crecer mientras eliges. El precio se actualiza al instante.</p>
   </header>
+
+  @if (nombrePartida()) {
+    <p class="aviso-edicion" role="status">
+      <lucide-icon [img]="PencilIcon" [size]="16" [strokeWidth]="2" aria-hidden="true"></lucide-icon>
+      @if (editando) {
+        <span>Estás editando <strong>{{ nombrePartida() }}</strong>. Al guardar, se reemplaza en tu carrito.</span>
+      } @else {
+        <span>Partes de <strong>{{ nombrePartida() }}</strong>. Cámbiale lo que quieras y agrégala a tu carrito.</span>
+      }
+    </p>
+  }
 
   <nav class="progreso" aria-label="Pasos">
     <ol class="progreso__lista">
@@ -263,15 +274,20 @@
             </div>
 
             <div class="acciones">
-              <button type="button" class="btn btn--secondary btn--lg" [disabled]="enviando()" (click)="continuar('agregar')">
-                @if (agregado()) {
-                  <lucide-icon [img]="CheckIcon" [size]="18" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
-                  Agregada
-                } @else {
-                  Agregar al carrito
-                }
-              </button>
-              <button type="button" class="btn btn--primary btn--lg" [disabled]="enviando()" (click)="continuar('comprar')">Comprar ahora</button>
+              @if (editando) {
+                <a routerLink="/carrito" class="btn btn--secondary btn--lg">Cancelar</a>
+                <button type="button" class="btn btn--primary btn--lg" [disabled]="enviando()" (click)="continuar('comprar')">Guardar cambios</button>
+              } @else {
+                <button type="button" class="btn btn--secondary btn--lg" [disabled]="enviando()" (click)="continuar('agregar')">
+                  @if (agregado()) {
+                    <lucide-icon [img]="CheckIcon" [size]="18" [strokeWidth]="2.2" aria-hidden="true"></lucide-icon>
+                    Agregada
+                  } @else {
+                    Agregar al carrito
+                  }
+                </button>
+                <button type="button" class="btn btn--primary btn--lg" [disabled]="enviando()" (click)="continuar('comprar')">Comprar ahora</button>
+              }
             </div>
           }
         }

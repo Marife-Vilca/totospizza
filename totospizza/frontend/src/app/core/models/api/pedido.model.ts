@@ -34,6 +34,8 @@ export interface ItemCarritoResponse {
   readonly nombre: string;
   readonly descripcion: string | null;
   readonly imagenUrl: string | null;
+  /** Solo en pizzas armadas por el cliente: permite reabrirla en "Arma tu pizza". */
+  readonly pizzaPersonalizadaId?: number | null;
   readonly tamano: string | null;
   readonly tipoMasa: string | null;
   readonly cantidad: number;

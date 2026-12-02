@@ -28,6 +28,24 @@
   }
 }
 
+.aviso-edicion {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin: 0 0 $space-4;
+  padding: $space-2 $space-4;
+  border: $border-width solid rgba($color-brand-primary, 0.3);
+  border-radius: $radius-md;
+  background-color: $tint-rojo-8;
+  color: $color-text-primary;
+  font-size: 0.875rem;
+
+  lucide-icon {
+    flex: none;
+    color: $color-brand-primary;
+  }
+}
+
 .progreso {
   margin-bottom: $space-4;
 
