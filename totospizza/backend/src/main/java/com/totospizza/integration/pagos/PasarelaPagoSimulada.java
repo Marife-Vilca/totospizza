@@ -7,16 +7,21 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.springframework.context.annotation.Profile;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
 
 import com.totospizza.model.enums.MetodoPago;
 
+/**
+ * Pasarela de pruebas: aprueba o rechaza según el dato de pago, sin cobrar dinero real.
+ * Activa con {@code app.pagos.pasarela=simulada} (valor por defecto, también en la nube del proyecto).
+ * Al integrar una pasarela real (Culqi, Niubiz...), crear otra implementación con su propio valor.
+ */
 @Slf4j
 @Component
-@Profile("!prod")
+@ConditionalOnProperty(prefix = "app.pagos", name = "pasarela", havingValue = "simulada", matchIfMissing = true)
 public class PasarelaPagoSimulada implements PasarelaPago {
 
     private static final Pattern ULTIMOS_CUATRO = Pattern.compile("(\\d{4})$");
